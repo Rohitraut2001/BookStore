@@ -1,0 +1,15 @@
+from django.urls import path, include
+from rest_framework.routers import DefaultRouter
+from . import views
+
+router = DefaultRouter()
+router.register(r'categories', views.CategoryViewSet)
+router.register(r'authors', views.AuthorViewSet)
+router.register(r'books', views.BookViewSet)
+router.register(r'reviews', views.ReviewViewSet)
+router.register(r'orders', views.OrderViewSet, basename='order')
+
+urlpatterns = [
+    path('', include(router.urls)),
+]
+
